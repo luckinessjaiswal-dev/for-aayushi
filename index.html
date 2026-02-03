@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aayushi ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  color: white;
+  width: 100%;
+}
+
+h1 {
+  font-size: 26px;
+  padding: 0 12px;
+  margin-bottom: 40px;
+}
+
+button {
+  padding: 14px 26px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #2ecc71;
+  color: white;
+}
+
+#no {
+  background: #e74c3c;
+  color: white;
+  position: fixed;   /* 🔑 VERY IMPORTANT */
+  left: 50%;
+  top: 65%;
+  transform: translate(-50%, -50%);
+}
+
+#finalYes {
+  display: none;
+  background: #2ecc71;
+  color: white;
+  font-size: 20px;
+  padding: 16px 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 id="question">Aayushi 🥺 mujhe maaf krogii????</h1>
+
+  <button id="yes">HN</button>
+  <button id="no">NHI</button>
+  <br><br>
+  <button id="finalYes">
+    hn kr b doo ab ❤️<br>
+    i love you so much
+  </button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const finalYes = document.getElementById("finalYes");
+const question = document.getElementById("question");
+
+let count = 0;
+
+const messages = [
+  "arey krdo naa plss 🥹 nhi maanogi mtlb?",
+  "maan b jaaao naaa 😭",
+  "itna bhav acha nhi hota 😔",
+  "last chance hai Aayushi 😢"
+];
+
+noBtn.addEventListener("click", () => {
+  count++;
+
+  // Mobile vibration
+  if (navigator.vibrate) navigator.vibrate(150);
+
+  // Safe random position (mobile friendly)
+  const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+  const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  question.textContent = messages[count - 1];
+
+  if (count === 4) {
+    noBtn.style.display = "none";
+    yesBtn.style.display = "none";
+    finalYes.style.display = "inline-block";
+    question.textContent = "ab toh sirf ek hi option bacha hai 🥺❤️";
+  }
+});
+
+yesBtn.addEventListener("click", showFinal);
+finalYes.addEventListener("click", showFinal);
+
+function showFinal() {
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background:linear-gradient(135deg,#43cea2,#185a9d);
+      color:white;
+      font-size:26px;
+      padding:20px;">
+      ❤️ Thank you Aayushi 🥹❤️<br>
+      I love you so much 💖
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
